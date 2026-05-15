@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculate your freelance day rate and hourly rate with tax, expenses, and utilization — then adjust for your client's country cost of living."
+    />
+    <meta property="og:title" content="GlobalFreelanceCalc — International Freelance Rate Calculator" />
+    <meta
+      property="og:description"
+      content="Professional day-rate calculator for developers, designers, and consultants working with global clients."
+    />
+    <meta property="og:type" content="website" />
+    <title>GlobalFreelanceCalc — International Freelance Rate Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to calculator</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <p class="site-header__eyebrow">International freelance pricing</p>
+        <h1 class="site-header__title">GlobalFreelanceCalc</h1>
+        <p class="site-header__tagline">
+          Set a sustainable day rate from your income goals, taxes, and billable time — then align it with your
+          client’s market using cost-of-living data.
+        </p>
+      </div>
+    </header>
+
+    <main id="main" class="container main-content">
+      <nav class="steps-nav" aria-label="Calculator steps">
+        <span data-step-indicator="1" class="step-indicator step-indicator--active">1 · Income &amp; costs</span>
+        <span class="steps-nav__sep" aria-hidden="true">→</span>
+        <span data-step-indicator="2" class="step-indicator">2 · Client location</span>
+        <span class="steps-nav__sep" aria-hidden="true">→</span>
+        <span data-step-indicator="3" class="step-indicator">3 · Your rates</span>
+      </nav>
+
+      <form id="calc-form" class="form-stack" novalidate>
+        <!-- Step 1 -->
+        <section data-step-panel="1" class="card" aria-labelledby="step1-title">
+          <h2 id="step1-title" class="card__title">Income, costs &amp; capacity</h2>
+          <p class="card__desc">
+            Enter all figures in one currency. The calculator derives the gross revenue you must invoice, accounts for
+            non-billable time, and spreads it across your effective working days.
+          </p>
+
+          <div class="form-grid form-grid--currency">
+            <label class="field">
+              <span class="field__label">Display currency</span>
+              <span class="field__hint">Formatting only — use one currency for all inputs</span>
+              <select id="currency" name="currency" class="field__input">
+                <option value="USD" selected>USD — US Dollar</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="CHF">CHF — Swiss Franc</option>
+                <option value="CAD">CAD — Canadian Dollar</option>
+                <option value="AUD">AUD — Australian Dollar</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Billable hours per day</span>
+              <span class="field__hint">Used for the hourly rate equivalent</span>
+              <input
+                id="hours-per-day"
+                name="hours-per-day"
+                type="number"
+                inputmode="decimal"
+                min="1"
+                max="12"
+                step="0.5"
+                class="field__input"
+                value="7"
+              />
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label class="field field--full">
+              <span class="field__label">Target net monthly income</span>
+              <span class="field__hint">What you need to take home after tax — your personal salary goal</span>
+              <input
+                id="net-salary"
+                name="net-salary"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+                placeholder="4000"
+                class="field__input"
+                value="4000"
+                required
+              />
+            </label>
+            <label class="field field--full">
+              <span class="field__label">Monthly business expenses</span>
+              <span class="field__hint">Software, insurance, equipment, coworking, accounting, subscriptions</span>
+              <input
+                id="expenses"
+                name="expenses"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+                placeholder="300"
+                class="field__input"
+                value="300"
+                required
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">Tax &amp; social charges (% of revenue)</span>
+              <span class="field__hint">Income tax, VAT if not passed through, social contributions</span>
+              <input
+                id="tax-pct"
+                name="tax-pct"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="99.9"
+                step="any"
+                placeholder="25"
+                class="field__input"
+                value="25"
+                required
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">Billable calendar days per year</span>
+              <span class="field__hint">Working days minus weekends, holidays, and planned leave (typical: 210–230)</span>
+              <input
+                id="work-days"
+                name="work-days"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="366"
+                step="1"
+                class="field__input"
+                value="210"
+                required
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">Billable utilization (%)</span>
+              <span class="field__hint">Share of work time invoiced to clients (admin &amp; sales reduce this)</span>
+              <input
+                id="utilization-pct"
+                name="utilization-pct"
+                type="number"
+                inputmode="decimal"
+                min="1"
+                max="100"
+                step="1"
+                class="field__input"
+                value="85"
+                required
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">Business buffer (%)</span>
+              <span class="field__hint">Reserve for unpaid invoices, gaps between projects, currency risk</span>
+              <input
+                id="buffer-pct"
+                name="buffer-pct"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="50"
+                step="1"
+                class="field__input"
+                value="10"
+                required
+              />
+            </label>
+          </div>
+
+          <details class="methodology">
+            <summary>How we calculate your base rate</summary>
+            <ol class="methodology__list">
+              <li>
+                <strong>Annual gross revenue</strong> =
+                <span class="formula">(net × 12 + expenses × 12) ÷ (1 − tax%)</span>
+              </li>
+              <li>
+                <strong>With buffer</strong> = gross revenue × <span class="formula">(1 + buffer%)</span>
+              </li>
+              <li>
+                <strong>Effective billable days</strong> = calendar days × <span class="formula">utilization%</span>
+              </li>
+              <li><strong>Base day rate</strong> = revenue with buffer ÷ effective billable days</li>
+            </ol>
+          </details>
+
+          <p id="form-errors" class="alert alert--error hidden" role="alert"></p>
+
+          <div class="btn-row btn-row--end">
+            <button type="button" data-step-go="2" class="btn btn--primary">Continue — client location</button>
+          </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section data-step-panel="2" class="card hidden" aria-labelledby="step2-title">
+          <h2 id="step2-title" class="card__title">Client location adjustment</h2>
+          <p class="card__desc">
+            Your base rate reflects your own cost base. We scale it using a normalized cost-of-living index so pricing
+            stays fair in high-cost markets and competitive elsewhere. Baseline reference:
+            <strong>Central Europe (Poland, index 100)</strong>.
+          </p>
+
+          <label class="field field--spaced">
+            <span class="field__label">Client country or region</span>
+            <select id="client-country" name="client-country" class="field__input" required></select>
+          </label>
+
+          <p class="info-note">
+            Location multiplier = client CoL index ÷ 100. Example: index 128 (United States) suggests a rate about 28%
+            above the baseline for equivalent purchasing power.
+          </p>
+
+          <div class="btn-row btn-row--between">
+            <button type="button" data-step-go="1" class="btn btn--secondary">Back</button>
+            <button type="button" data-step-go="3" class="btn btn--primary">Calculate my rates</button>
+          </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section data-step-panel="3" class="card hidden" aria-labelledby="step3-title">
+          <h2 id="step3-title" class="card__title">Your recommended rates</h2>
+          <p id="out-multiplier-note" class="multiplier-note"></p>
+
+          <div class="results-table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Required annual revenue <span class="results-table__sub">(incl. buffer)</span></td>
+                  <td class="results-table__value" id="out-annual-revenue">—</td>
+                </tr>
+                <tr>
+                  <td>Effective billable days per year</td>
+                  <td class="results-table__value" id="out-effective-days">—</td>
+                </tr>
+                <tr>
+                  <td>Base day rate <span class="results-table__sub">(your market, before location)</span></td>
+                  <td class="results-table__value" id="out-base-tjm">—</td>
+                </tr>
+                <tr class="results-table__row--highlight">
+                  <td><strong>Recommended day rate</strong> <span class="results-table__sub">(location-adjusted)</span></td>
+                  <td class="results-table__value results-table__value--hero" id="out-adj-tjm">—</td>
+                </tr>
+                <tr>
+                  <td>Hourly rate equivalent</td>
+                  <td class="results-table__value" id="out-hourly">—</td>
+                </tr>
+                <tr>
+                  <td>Equivalent monthly revenue target</td>
+                  <td class="results-table__value" id="out-monthly-equiv">—</td>
+                </tr>
+                <tr>
+                  <td>Negotiation range <span class="results-table__sub">(±10% around recommended day rate)</span></td>
+                  <td class="results-table__value" id="out-rate-range">
+                    <span id="out-rate-floor">—</span> – <span id="out-rate-ceiling">—</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-copy-summary" class="btn btn--dark">Copy proposal summary</button>
+            <span id="copy-feedback" class="alert alert--success hidden" role="status"></span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" data-step-go="2" class="btn btn--secondary">Change client location</button>
+            <button type="button" data-step-go="1" class="btn btn--secondary">Edit inputs</button>
+          </div>
+        </section>
+      </form>
+
+      <section class="section-card" aria-labelledby="tools-title">
+        <h2 id="tools-title" class="section-card__title">Tools for international freelancers</h2>
+        <p class="section-card__text">
+          Get paid across borders with lower fees and multi-currency accounts — essential when your clients are in
+          different countries than you.
+        </p>
+        <ul class="link-list">
+          <li>
+            <a href="https://wise.com/" class="link" target="_blank" rel="noopener noreferrer sponsored">Wise</a>
+            — receive and hold 40+ currencies; mid-market exchange rates.
+          </li>
+          <li>
+            <a
+              href="https://www.revolut.com/business/"
+              class="link"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              >Revolut Business</a
+            >
+            — corporate cards and expense management for solo operators and small teams.
+          </li>
+        </ul>
+      </section>
+
+      <aside class="ad-slot" aria-label="Sponsored content">
+        <div id="adsense-placeholder" class="ad-slot__box" aria-hidden="true"></div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          © GlobalFreelanceCalc. Estimates for planning purposes only — not tax, legal, or financial advice. Consult a
+          qualified professional for your jurisdiction.
+        </p>
+        <p>
+          Cost-of-living indices are normalized benchmarks; validate rates against your sector, seniority, and client
+          budget before quoting.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
